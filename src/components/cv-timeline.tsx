@@ -31,6 +31,11 @@ const toolkitGroups = [
 
 const recognitions = [
   {
+    label: "Peer Reviewer, Journal of Physics and Chemistry of Solids",
+    period: "December 2026",
+    certificate: "/assets/certificates/elsevier-jpcs-reviewer-recognition-2026.pdf",
+  },
+  {
     label: "APS Student Ambassador",
     period: "2025–2026 cohort",
     certificate: "/assets/certificates/aps-student-ambassador-2025-2026.pdf",
