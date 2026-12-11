@@ -2,6 +2,8 @@
 
 import { Menu } from "lucide-react"
 import Link from "next/link"
+import { usePathname } from "next/navigation"
+import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -23,10 +25,26 @@ const navigation = [
 ]
 
 export function SiteHeader() {
+  // Native fragments move the keyboard's next Tab stop to the linked section.
+  const SectionLink = usePathname() === "/" ? "a" : Link
+  const [open, setOpen] = useState(false)
+  const desktopNav = useRef<HTMLElement>(null)
+  const followingLink = useRef(false)
+
+  useEffect(() => {
+    if (!open) return
+    const desktop = window.matchMedia("(min-width: 64rem)")
+    function closeOnDesktop() {
+      if (desktop.matches) setOpen(false)
+    }
+    desktop.addEventListener("change", closeOnDesktop)
+    return () => desktop.removeEventListener("change", closeOnDesktop)
+  }, [open])
+
   return (
     <header className="sticky top-0 z-40 border-b border-border/75 bg-background/88 backdrop-blur-md">
       <div className="site-shell flex h-[4.25rem] items-center justify-between gap-2 sm:gap-6">
-        <Link href="/#top" className="group flex min-w-0 items-center gap-3 max-[360px]:gap-1.5" aria-label="Wisdom Benson, home">
+        <SectionLink href="/#top" className="group flex min-w-0 items-center gap-3 max-[360px]:gap-1.5" aria-label="Wisdom Benson, home">
           <span className="grid size-8 shrink-0 place-items-center rounded-md bg-primary text-[0.64rem] font-semibold tracking-tight text-primary-foreground transition-transform group-hover:-rotate-2 max-[360px]:size-7">
             {profile.mark}
           </span>
@@ -38,17 +56,17 @@ export function SiteHeader() {
               Physics · Philosophy
             </span>
           </span>
-        </Link>
+        </SectionLink>
 
-        <nav className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
+        <nav ref={desktopNav} className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {navigation.map((item) => (
-            <Link
+            <SectionLink
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary underline-offset-8 hover:underline focus-visible:underline active:underline"
             >
               {item.label}
-            </Link>
+            </SectionLink>
           ))}
         </nav>
 
@@ -58,16 +76,28 @@ export function SiteHeader() {
             className="h-9 rounded-full bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 max-[360px]:px-3"
             asChild
           >
-            <Link href="/#contact">Contact</Link>
+            <SectionLink href="/#contact">Contact</SectionLink>
           </Button>
 
-          <Sheet>
+          <Sheet open={open} onOpenChange={setOpen}>
             <SheetTrigger asChild>
               <Button variant="ghost" size="icon" className="size-10 lg:hidden" aria-label="Open navigation">
                 <Menu aria-hidden="true" />
               </Button>
             </SheetTrigger>
-            <SheetContent side="right" className="border-l border-border bg-background">
+            <SheetContent
+              side="right"
+              className="overflow-y-auto border-l border-border bg-background"
+              onCloseAutoFocus={(event) => {
+                if (followingLink.current) {
+                  followingLink.current = false
+                  event.preventDefault()
+                } else if (desktopNav.current?.offsetWidth) {
+                  event.preventDefault()
+                  desktopNav.current.querySelector("a")?.focus()
+                }
+              }}
+            >
               <SheetHeader className="border-b border-border/80 px-6 py-6">
                 <SheetTitle className="font-serif text-xl font-medium">{profile.name}</SheetTitle>
                 <SheetDescription>{profile.descriptor}</SheetDescription>
@@ -75,12 +105,15 @@ export function SiteHeader() {
               <nav className="flex flex-col px-3 py-2" aria-label="Mobile navigation">
                 {navigation.map((item) => (
                   <SheetClose key={item.href} asChild>
-                    <Link
+                    <SectionLink
                       href={item.href}
+                      onClick={(event) => {
+                        followingLink.current = !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
+                      }}
                       className="flex min-h-12 items-center border-b border-border/60 px-3 text-base font-medium text-foreground transition-colors hover:text-primary"
                     >
                       {item.label}
-                    </Link>
+                    </SectionLink>
                   </SheetClose>
                 ))}
               </nav>

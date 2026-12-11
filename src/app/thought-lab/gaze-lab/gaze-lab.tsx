@@ -72,10 +72,13 @@ function Launcher() {
         <DialogTrigger asChild>
           <Button ref={trigger} disabled={!!Session}>Start gaze lab</Button>
         </DialogTrigger>
-        <DialogContent onCloseAutoFocus={event => {
-          if (entering.current) event.preventDefault()
-          entering.current = false
-        }}>
+        <DialogContent
+          className="max-h-[calc(100dvh-2rem)] overflow-y-auto"
+          onCloseAutoFocus={event => {
+            if (entering.current) event.preventDefault()
+            entering.current = false
+          }}
+        >
           <DialogHeader>
             <DialogTitle className="font-serif text-2xl">Camera and privacy</DialogTitle>
             <DialogDescription>
