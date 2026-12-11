@@ -156,7 +156,9 @@ export function createInteractions(sandbox: HTMLElement, showEdge: (direction: E
       const scrolling = elapsed > EDGE_DWELL && available > 0
       showEdge(edge, Math.min(1, elapsed / EDGE_DWELL), scrolling)
       if (scrolling) {
-        const deltaY = edge * Math.min(available, 350 * delta / 1000)
+        // Keep the reading speed at low frame rates without catching up after a stall.
+        const scrollMs = Math.min(delta, elapsed - EDGE_DWELL, 100)
+        const deltaY = edge * Math.min(available, 350 * scrollMs / 1000)
         window.scrollBy({ top: deltaY, behavior: "instant" })
       }
       return
@@ -180,7 +182,8 @@ export function createInteractions(sandbox: HTMLElement, showEdge: (direction: E
       return
     }
 
-    dwell += delta
+    // A slow frame alone should not advance the dwell ring by a large step.
+    dwell += Math.min(delta, 34)
     if (dwell >= GRACE) current.style.setProperty("--gaze-progress", String(Math.min(1, (dwell - GRACE) / speed)))
     if (dwell >= GRACE + speed) {
       latch = { element: current }

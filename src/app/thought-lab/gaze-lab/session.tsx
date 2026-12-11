@@ -156,7 +156,7 @@ export function GazeSession({ onStop }: { onStop: (message: string) => void }) {
 
     function tick(now: number) {
       if (ended) return
-      const delta = Math.min(34, Math.max(0, now - previous))
+      const delta = Math.max(0, now - previous)
       previous = now
       if (state.phase !== "starting" && !state.paused) {
         try {

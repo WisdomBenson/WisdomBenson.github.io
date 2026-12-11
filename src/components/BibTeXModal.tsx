@@ -44,7 +44,7 @@ export function BibTeXModal({ publication, open, onOpenChange, onCloseAutoFocus 
       }}
     >
       <DialogContent
-        className="editorial-panel min-w-0 bg-card p-6 sm:max-w-2xl"
+        className="editorial-panel max-h-[calc(100dvh-2rem)] min-w-0 grid-rows-[auto_minmax(6rem,1fr)_auto] overflow-y-auto bg-card p-6 sm:max-w-2xl"
         onCloseAutoFocus={onCloseAutoFocus}
       >
         <DialogHeader>

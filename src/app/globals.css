@@ -78,6 +78,8 @@
 
 html {
   scroll-behavior: smooth;
+  /* Keep both fragment targets and keyboard focus below the sticky header. */
+  scroll-padding-top: 5.5rem;
   text-rendering: optimizeLegibility;
 }
 
@@ -97,10 +99,6 @@ body {
 
 a {
   text-underline-offset: 0.24em;
-}
-
-[id] {
-  scroll-margin-top: 5.5rem;
 }
 
 .site-shell {

@@ -6,6 +6,7 @@
   "scripts": {
     "check:copy": "node scripts/check-copy.mjs",
     "test:gaze": "node scripts/test-gaze.mjs",
+    "test:ui": "node scripts/test-ui.mjs",
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
