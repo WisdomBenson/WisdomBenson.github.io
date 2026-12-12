@@ -153,10 +153,24 @@ try {
       await toggle.press("Space")
     }
     const contents = page.getByRole("navigation", { name: "Table of contents" })
-    await contents.getByRole("link").first().press("Enter")
-    await page.waitForFunction(() => document.getElementById(location.hash.slice(1))?.matches("h2,h3"))
+    const links = contents.getByRole("link")
+    for (const link of [links.first(), links.last(), links.nth(1)]) {
+      const hash = await link.getAttribute("href")
+      await link.press("Enter")
+      await page.waitForFunction(hash => {
+        const heading = document.getElementById(hash.slice(1))
+        if (location.hash !== hash || !heading?.matches("h2,h3")) return false
+        const box = heading.getBoundingClientRect()
+        return box.top >= document.querySelector("header").offsetHeight && box.bottom <= innerHeight
+      }, hash)
+      await link.and(page.locator('[aria-current="location"]')).waitFor()
+    }
 
     await page.goto(origin + "/thought-lab/romantic-exclusivity/")
+    // A forced refresh would strand readers when the PDF viewer fails.
+    assert.equal(await page.locator('meta[http-equiv="refresh" i]').count(), 0)
+    const publisher = page.getByRole("link", { name: "Publisher record and DOI" })
+    assert.equal(await publisher.getAttribute("href"), "https://doi.org/10.3390/philosophies10050102")
     const pdf = page.getByRole("link", { name: "Read the full article (PDF)" })
     assert.equal(await pdf.getAttribute("href"), "/assets/articles/philosophies-10-00102.pdf")
     const pdfResponse = await page.request.get(origin + await pdf.getAttribute("href"))

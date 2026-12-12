@@ -42,16 +42,34 @@ export function ArticleShell({ children }: { children: React.ReactNode }) {
     if (items.length < 2) return
     setToc(items)
 
-    const observer = new IntersectionObserver(
-      (entries) => {
-        const visible = entries.find((entry) => entry.isIntersecting)
-        if (visible) setActiveId(visible.target.id)
-      },
-      { rootMargin: "-20% 0px -70%" },
-    )
+    // Instant jumps can skip an observer's narrow intersection band entirely.
+    // Use the final heading positions for keyboard jumps and scrolling in either direction.
+    let frame = 0
+    function updateSection() {
+      frame = 0
+      const root = document.documentElement
+      const atEnd = window.scrollY + root.clientHeight >= root.scrollHeight - 1
+      const inset = Number.parseFloat(getComputedStyle(root).scrollPaddingTop) || 0
+      const line = Math.max(inset + 1, root.clientHeight * 0.2)
+      let current = ""
+      for (const heading of headings) {
+        if (!atEnd && heading.getBoundingClientRect().top > line) break
+        current = heading.id
+      }
+      setActiveId(current)
+    }
 
-    headings.forEach((heading) => observer.observe(heading))
-    return () => observer.disconnect()
+    function scheduleUpdate() {
+      if (!frame) frame = requestAnimationFrame(updateSection)
+    }
+    scheduleUpdate()
+    window.addEventListener("scroll", scheduleUpdate, { passive: true })
+    window.addEventListener("resize", scheduleUpdate)
+    return () => {
+      cancelAnimationFrame(frame)
+      window.removeEventListener("scroll", scheduleUpdate)
+      window.removeEventListener("resize", scheduleUpdate)
+    }
   }, [])
 
   async function copyLink() {
