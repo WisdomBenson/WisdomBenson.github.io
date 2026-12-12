@@ -102,18 +102,11 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
 
   return (
     <ol className="divide-y divide-border/80 border-b border-border/80">
-      {items.map((publication, index) => (
-        <li
-          key={publication.id}
-          className="grid w-full min-w-0 gap-y-1.5 py-5 sm:grid-cols-[5rem_minmax(0,1fr)] sm:gap-x-6 sm:gap-y-2 sm:py-7 lg:grid-cols-[6rem_minmax(0,1fr)] lg:gap-x-8"
-        >
-          <div className="flex items-baseline gap-2.5 pt-1 font-mono text-xs text-muted-foreground sm:flex-col sm:gap-1">
-            <span className="font-medium text-foreground">{publication.year}</span>
-            <span>{String(index + 1).padStart(2, "0")}</span>
-          </div>
-
+      {items.map((publication) => (
+        <li key={publication.id} className="py-5 sm:py-6">
           <article className="min-w-0">
-            <p className="text-[0.68rem] uppercase tracking-[0.13em] text-quantum">
+            <p className="flex flex-wrap items-baseline gap-x-3 text-[0.68rem] uppercase tracking-[0.12em] text-quantum">
+              <span className="font-mono text-xs font-medium text-foreground">{publication.year}</span>
               {publication.type}
             </p>
             <h3 className="mt-2 max-w-4xl text-balance font-serif text-xl font-medium leading-snug tracking-[-0.01em] text-foreground sm:text-[1.45rem]">
@@ -121,7 +114,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
                 href={publication.recordUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="transition-colors hover:text-primary"
+                className="text-primary underline decoration-primary/30 decoration-1 underline-offset-4 hover:decoration-primary"
               >
                 {publication.title}
               </a>
@@ -129,14 +122,14 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
             <AuthorList authors={publication.authors} />
             <p className="mt-0.5 text-sm italic leading-6 text-muted-foreground">{publication.venue}</p>
 
-            <div className="mt-4 flex flex-wrap items-center gap-x-5 gap-y-2 text-xs">
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-0.5 text-[0.8125rem]">
               {publication.doi ? (
                 <>
                   <a
                     href={publication.recordUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center gap-1 break-all text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
+                    className="inline-flex min-h-8 items-center gap-1 max-sm:basis-full break-all text-primary underline decoration-primary/35 underline-offset-4 transition-colors hover:decoration-primary"
                   >
                     {publication.doi}
                     <ArrowUpRight className="size-3.5 shrink-0" aria-hidden="true" />
@@ -144,7 +137,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
                   <button
                     type="button"
                     onClick={() => onCopyDoi(publication)}
-                    className="inline-flex items-center gap-1.5 py-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Copy className="size-3.5" aria-hidden="true" />
                     Copy DOI
@@ -165,7 +158,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
               <button
                 type="button"
                 onClick={(event) => onCite(publication, event.currentTarget)}
-                className="inline-flex items-center gap-1.5 py-1.5 font-medium text-muted-foreground transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <BookOpenText className="size-3.5" aria-hidden="true" />
                 Cite / BibTeX
@@ -209,27 +202,18 @@ export function PublicationHub() {
   const activeCount = recordsFor(activeFilter).length
 
   return (
-    <section id="publications" className="section-block">
+    <section id="publications" className="py-9 sm:py-16">
       <div className="site-shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-quantum">Publications &amp; Posters</p>
-            <h2 className="mt-3 max-w-2xl text-balance font-serif text-3xl font-normal leading-[1.12] tracking-[-0.015em] text-foreground sm:text-5xl">
-              Selected publications and posters
-            </h2>
-          </div>
-          <p className="max-w-[56ch] text-base leading-7 text-muted-foreground lg:col-span-5 lg:justify-self-end">
-            Seven records across condensed matter physics, computational modeling, materials research, and philosophical metaphysics.
-          </p>
-        </div>
-
+        <h2 className="font-serif text-3xl font-normal leading-tight tracking-[-0.015em] sm:text-5xl">
+          Publications &amp; posters
+        </h2>
         <Tabs
           value={activeFilter}
           onValueChange={(value) => setActiveFilter(value as FilterValue)}
-          className="mt-10 flex-col"
+          className="mt-5 flex-col sm:mt-8"
         >
-          <div className="grid gap-5 border-b border-border/80 pb-4 xl:grid-cols-[1fr_20rem] xl:items-end">
-            <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-3 gap-y-2 p-0 max-[360px]:gap-x-2 sm:gap-x-6">
+          <div className="grid gap-3 border-b border-border/80 pb-4 xl:grid-cols-[1fr_20rem] xl:items-end">
+            <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-3 gap-y-0 p-0 max-[360px]:gap-x-2 sm:gap-x-6">
               {filters.map((filter) => (
                 <TabsTrigger
                   key={filter.value}

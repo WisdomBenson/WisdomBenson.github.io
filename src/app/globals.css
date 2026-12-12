@@ -7,6 +7,7 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
+  --color-hero: var(--hero);
   --color-surface: var(--surface-subtle);
   --color-background: var(--background);
   --color-foreground: var(--foreground);
@@ -46,6 +47,7 @@
   color-scheme: light;
   --radius: 0.75rem;
   --background: #faf8f4;
+  --hero: #fffaf0;
   --surface-subtle: #f3efe6;
   --foreground: #1c1b18;
   --card: #ffffff;
@@ -229,14 +231,14 @@ a {
   font-weight: 600;
 }
 
-.prose-lab a {
+.prose-lab a:not([data-slot="button"]) {
   color: var(--philosophy);
   text-decoration: underline;
   text-decoration-color: color-mix(in srgb, var(--philosophy) 40%, transparent);
   transition: text-decoration-color 150ms ease;
 }
 
-.prose-lab a:hover {
+.prose-lab a:not([data-slot="button"]):hover {
   text-decoration-color: var(--philosophy);
 }
 

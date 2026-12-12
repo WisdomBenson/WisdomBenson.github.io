@@ -1,8 +1,8 @@
 "use client"
 
-import { Menu } from "lucide-react"
 import Link from "next/link"
 import { usePathname } from "next/navigation"
+import { Menu } from "lucide-react"
 import { useEffect, useRef, useState } from "react"
 
 import { Button } from "@/components/ui/button"
@@ -17,15 +17,15 @@ import {
 } from "@/components/ui/sheet"
 import { profile } from "@/content/profile"
 
-const navigation = [
-  { label: "Research", href: "/#research" },
+const navigation: { label: string; mobileLabel?: string; href: string }[] = [
+  { label: "Research", mobileLabel: "Research figures", href: "/#research" },
   { label: "Publications", href: "/#publications" },
-  { label: "Philosophy", href: "/#philosophy" },
-  { label: "CV", href: "/#cv" },
+  { label: "Essays", href: "/thought-lab/" },
+  { label: "CV", mobileLabel: "CV & recognition", href: "/#cv" },
 ]
 
 export function SiteHeader() {
-  // Native fragments move the keyboard's next Tab stop to the linked section.
+  // Native fragments move the keyboard’s next Tab stop to the linked section.
   const SectionLink = usePathname() === "/" ? "a" : Link
   const [open, setOpen] = useState(false)
   const desktopNav = useRef<HTMLElement>(null)
@@ -60,13 +60,13 @@ export function SiteHeader() {
 
         <nav ref={desktopNav} className="hidden items-center gap-7 lg:flex" aria-label="Primary navigation">
           {navigation.map((item) => (
-            <SectionLink
+            <a
               key={item.href}
               href={item.href}
               className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary underline-offset-8 hover:underline focus-visible:underline active:underline"
             >
               {item.label}
-            </SectionLink>
+            </a>
           ))}
         </nav>
 
@@ -105,17 +105,22 @@ export function SiteHeader() {
               <nav className="flex flex-col px-3 py-2" aria-label="Mobile navigation">
                 {navigation.map((item) => (
                   <SheetClose key={item.href} asChild>
-                    <SectionLink
+                    <a
                       href={item.href}
                       onClick={(event) => {
                         followingLink.current = !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                       }}
                       className="flex min-h-12 items-center border-b border-border/60 px-3 text-base font-medium text-foreground transition-colors hover:text-primary"
                     >
-                      {item.label}
-                    </SectionLink>
+                      {item.mobileLabel ?? item.label}
+                    </a>
                   </SheetClose>
                 ))}
+                <SheetClose asChild>
+                  <a href={profile.resume} download className="flex min-h-12 items-center px-3 font-semibold text-primary hover:underline">
+                    Download CV (PDF)
+                  </a>
+                </SheetClose>
               </nav>
             </SheetContent>
           </Sheet>

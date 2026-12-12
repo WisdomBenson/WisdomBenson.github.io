@@ -50,6 +50,14 @@ jobs:
       - name: Build static export
         run: pnpm build
 
+      - name: Install the headless test browser
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Check navigation, accessibility and PDF delivery
+        env:
+          GAZE_CHROME_CHANNEL: chromium
+        run: pnpm test:ui
+
       - name: Upload GitHub Pages artifact
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5

@@ -86,33 +86,25 @@ function TimelineList({
 
 export function CVTimeline() {
   return (
-    <section id="cv" className="section-block">
+    <section id="cv" className="py-9 sm:py-16">
       <div className="site-shell">
-        <div className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-quantum">Curriculum Vitae</p>
-            <h2 className="mt-3 max-w-2xl text-balance font-serif text-3xl font-normal leading-[1.12] tracking-[-0.015em] text-foreground sm:text-5xl">
-              A trajectory built across theory and experiment
-            </h2>
-          </div>
-          <div className="flex flex-col items-start gap-4 lg:col-span-5 lg:items-end">
-            <p className="max-w-md text-base leading-7 text-muted-foreground lg:text-right">
-              Academic appointments, education, and selected conference presentations.
-            </p>
-            <Button
-              variant="outline"
-              className="h-10 rounded-full border-border bg-card px-5 text-sm font-medium text-foreground shadow-none hover:border-primary/40 hover:bg-quantum-muted/50 hover:text-primary"
-              asChild
-            >
-              <a href={profile.resume} download>
-                <Download data-icon="inline-start" aria-hidden="true" />
-                Download CV
-              </a>
-            </Button>
-          </div>
+        <div className="flex flex-wrap items-center justify-between gap-4">
+          <h2 className="font-serif text-3xl font-normal leading-tight tracking-[-0.015em] sm:text-5xl">
+            Curriculum vitae
+          </h2>
+          <Button variant="outline" className="h-11 rounded-full px-5" asChild>
+            <a href={profile.resume} download>
+              <Download data-icon="inline-start" aria-hidden="true" />
+              Download CV (PDF)
+            </a>
+          </Button>
         </div>
+        <nav aria-label="CV shortcuts" className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium text-primary">
+          <a href="#recognition" className="inline-flex min-h-10 items-center underline underline-offset-4">Recognition &amp; certificates</a>
+          <a href="#toolkit" className="inline-flex min-h-10 items-center underline underline-offset-4">Toolkit</a>
+        </nav>
 
-        <Tabs defaultValue="experience" className="mt-10 min-w-0 flex-col">
+        <Tabs defaultValue="experience" className="mt-5 min-w-0 flex-col">
           <TabsList
             variant="line"
             className="h-auto w-full flex-wrap justify-start gap-x-7 gap-y-2 border-b border-border/80 px-0 pb-3 pt-0"
@@ -178,7 +170,7 @@ export function CVTimeline() {
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
           <div>
-            <h3 className="eyebrow text-muted-foreground">Computational toolkit</h3>
+            <h3 id="toolkit" className="eyebrow text-muted-foreground">Computational toolkit</h3>
             <dl className="mt-5 space-y-4">
               {toolkitGroups.map((group) => (
                 <div key={group.category} className="grid gap-1.5 sm:grid-cols-[11rem_minmax(0,1fr)] sm:items-baseline">
@@ -199,24 +191,24 @@ export function CVTimeline() {
           </div>
 
           <div>
-            <h3 className="eyebrow text-muted-foreground">Recognition</h3>
-            <ul className="mt-5 space-y-3 text-sm leading-6 text-muted-foreground">
+            <h3 id="recognition" className="eyebrow text-muted-foreground">Recognition &amp; certificates</h3>
+            <ul className="mt-4 divide-y divide-border border-y border-border text-sm leading-6 text-muted-foreground">
               {recognitions.map((recognition) => (
-                <li key={`${recognition.label}-${recognition.period}`}>
+                <li key={`${recognition.label}-${recognition.period}`} className="py-2.5">
                   {"certificate" in recognition ? (
                     <a
                       href={recognition.certificate}
                       target="_blank"
                       rel="noreferrer"
-                      aria-label={`Open ${recognition.label} ${recognition.period} certificate (PDF)`}
-                      className="group inline-flex items-center gap-1.5 font-medium text-foreground underline-offset-4 transition-colors hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className="group block font-medium text-foreground focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       {recognition.label}
-                      <span className="font-normal text-muted-foreground">· {recognition.period}</span>
-                      <ArrowUpRight
-                        className="size-3.5 shrink-0 text-primary transition-transform group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
-                        aria-hidden="true"
-                      />
+                      <span className="mt-0.5 flex flex-wrap items-baseline gap-x-3 text-[0.8125rem] font-normal text-muted-foreground">
+                        {recognition.period}
+                        <span className="inline-flex items-center gap-1 text-primary underline decoration-primary/40 underline-offset-4 group-hover:decoration-primary">
+                          Certificate (PDF) <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                        </span>
+                      </span>
                     </a>
                   ) : (
                     <span>

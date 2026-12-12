@@ -25,23 +25,23 @@ export function ThoughtLab() {
             </p>
             <Button asChild variant="link" className="mt-2 px-0">
               <a href="/thought-lab/">
-                All essays &amp; lab
+                All essays
                 <ArrowRight data-icon="inline-end" aria-hidden="true" />
               </a>
             </Button>
           </div>
         </Reveal>
 
-        <EssayList className="mt-12" />
+        <EssayList className="mt-10" entries={essays.slice(0, 2)} />
       </div>
     </section>
   )
 }
 
-export function EssayList({ className }: { className?: string }) {
+export function EssayList({ className, entries = essays }: { className?: string; entries?: typeof essays }) {
   return (
     <div className={cn("grid gap-4 sm:gap-6 lg:grid-cols-2", className)}>
-      {essays.map((essay) => {
+      {entries.map((essay) => {
         const isPdf = essay.readingTimeMinutes === undefined
         const metaLabel = isPdf
           ? `${essay.type} · PDF`

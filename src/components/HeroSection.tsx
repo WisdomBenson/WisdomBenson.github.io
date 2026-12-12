@@ -1,91 +1,62 @@
-import { ArrowDownRight, ArrowRight, ArrowUpRight } from "lucide-react"
+import { ArrowDown, ArrowRight, ArrowUpRight } from "lucide-react"
 import Image from "next/image"
 
 import { Button } from "@/components/ui/button"
 import { profile } from "@/content/profile"
 
-const credentials = [
-  "Howard University (PhD)",
-  "APS Student Ambassador",
-  "NCCU (MSc)",
-  "PhilPeople",
-] as const
+const profiles = [
+  { label: "Google Scholar", href: profile.links.googleScholar },
+  { label: "PhilPeople", href: profile.links.philPeople },
+]
 
 export function HeroSection() {
   return (
-    <section id="top" className="pb-16 pt-12 sm:pb-24 sm:pt-16 lg:pb-28 lg:pt-20">
-      <div className="site-shell grid gap-12 lg:grid-cols-12 lg:items-center lg:gap-16">
-        <div className="min-w-0 lg:col-span-7">
-          <p className="eyebrow text-quantum">Howard University · Physics PhD Researcher</p>
-
-          <h1 className="mt-5 max-w-2xl text-balance font-serif text-[clamp(2.1rem,6vw,4.35rem)] font-normal leading-[1.06] tracking-[-0.02em] text-foreground sm:text-5xl md:text-6xl xl:text-[4.35rem]">
-            Quantum Matter &amp; Metaphysical Inquiry
-          </h1>
-
-          <p className="mt-5 max-w-[58ch] text-base leading-relaxed text-muted-foreground sm:mt-6 sm:text-lg sm:leading-8">
-            My research examines finite semiconductor nanostructures, with a focus on zinc oxide (ZnO) quantum dots and first-principles DFT/GW methods. In philosophy, I explore value, agency, and metaphysical structure through Kant, Scheler, and Schopenhauer.
+    <section id="top" className="bg-hero py-8 text-foreground sm:py-12">
+      <div className="site-shell grid grid-cols-[1fr_26%] items-center gap-x-3 gap-y-5 sm:grid-cols-[1fr_30%] sm:gap-x-10 lg:grid-cols-[1fr_28%] lg:gap-x-20">
+        <div className="min-w-0 sm:self-end">
+          <p className="flex flex-wrap gap-x-2 text-[0.6875rem] font-medium uppercase leading-relaxed tracking-widest text-quantum sm:tracking-[0.14em]">
+            Physics PhD researcher
+            <span aria-hidden="true" className="hidden sm:inline">·</span>
+            <span className="max-sm:w-full">{profile.affiliation}</span>
           </p>
-
-          <div className="mt-6 flex flex-wrap items-center gap-x-6 gap-y-3 sm:mt-8">
-            <Button
-              size="lg"
-              className="h-11 rounded-full bg-primary px-6 text-sm font-medium text-primary-foreground shadow-sm hover:bg-primary/90"
-              asChild
-            >
-              <a href="#publications">
-                Read my publications
-                <ArrowDownRight data-icon="inline-end" aria-hidden="true" />
+          <h1 className="mt-3 font-serif text-[clamp(1.8rem,9.5vw,3.5rem)] font-normal leading-none tracking-[-0.035em] sm:mt-5 sm:text-[clamp(3rem,6.2vw,5.5rem)]">
+            {profile.name}
+          </h1>
+        </div>
+        <div className="relative col-start-2 row-start-1 aspect-[4/5] overflow-hidden rounded-xl sm:row-span-2 sm:aspect-[10/11]">
+          <Image
+            src={profile.portrait}
+            alt="Portrait of Wisdom Benson"
+            fill
+            preload
+            sizes="(max-width: 640px) 26vw, (max-width: 1200px) 30vw, 332px"
+            className="object-cover object-[50%_12%] max-sm:origin-[50%_8%] max-sm:scale-150"
+          />
+        </div>
+        <div className="col-span-full min-w-0 sm:col-span-1 sm:self-start">
+          <p className="max-w-[60ch] text-base leading-relaxed sm:text-lg sm:leading-8">
+            I study zinc oxide quantum dots using first-principles calculations and Raman spectroscopy.
+            I also write about value, agency, and the limits of scientific models.
+          </p>
+          <div className="mt-5 flex flex-wrap items-center justify-between gap-2 text-sm font-semibold text-primary sm:mt-7 sm:justify-start sm:gap-7">
+            <Button size="lg" className="h-11 rounded-full sm:px-6" asChild>
+              <a href="#research">
+                Research <ArrowDown data-icon="inline-end" aria-hidden="true" />
               </a>
             </Button>
-            <a
-              href="#philosophy"
-              className="group inline-flex items-center gap-1.5 text-sm font-medium text-foreground transition-colors hover:text-primary"
-            >
-              Explore essays
-              <ArrowRight
-                className="size-4 transition-transform group-hover:translate-x-0.5"
-                aria-hidden="true"
-              />
-            </a>
+            <a href="#publications" className="inline-flex min-h-11 items-center underline underline-offset-4">Publications</a>
+            <a href={profile.resume} download className="inline-flex min-h-11 items-center underline underline-offset-4">CV (PDF)</a>
           </div>
-
-          <div className="mt-12 flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-border/80 pt-6 text-xs text-muted-foreground">
-            {credentials.map((item, index) => (
-              <span key={item} className="inline-flex items-center gap-3">
-                {index > 0 && <span aria-hidden="true" className="text-border">·</span>}
-                <span>{item}</span>
-              </span>
+          <div className="mt-3 flex flex-wrap items-center gap-x-4 gap-y-1 text-[0.8125rem] font-medium text-primary sm:mt-4 sm:gap-x-6 sm:text-sm">
+            <a href="/thought-lab/" className="inline-flex min-h-9 items-center gap-1 hover:underline">
+              Essays <ArrowRight className="size-3.5" aria-hidden="true" />
+            </a>
+            {profiles.map(({ label, href }) => (
+              <a key={href} href={href} target="_blank" rel="noreferrer" className="inline-flex min-h-9 items-center gap-1 hover:underline">
+                {label} <ArrowUpRight className="size-3.5" aria-hidden="true" />
+              </a>
             ))}
-            <span aria-hidden="true" className="text-border">·</span>
-            <a
-              href={profile.links.googleScholar}
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex items-center gap-1 font-medium text-primary transition-colors hover:underline"
-            >
-              Google Scholar
-              <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
           </div>
-        </div>
-
-        <div className="min-w-0 lg:col-span-5">
-          <figure className="mx-auto max-w-sm lg:max-w-none">
-            <div className="relative aspect-[4/5] overflow-hidden rounded-2xl bg-surface shadow-[0_24px_60px_-28px_rgba(28,27,24,0.28)] ring-1 ring-foreground/5">
-              <Image
-                src={profile.portrait}
-                alt="Portrait of Wisdom Benson"
-                fill
-                preload
-                sizes="(max-width: 1024px) 100vw, 40vw"
-                className="object-cover object-[50%_18%] contrast-[1.03] brightness-[0.97] saturate-[0.94]"
-              />
-            </div>
-            <figcaption className="mt-4 flex items-baseline justify-between gap-4 px-0.5 text-xs text-muted-foreground">
-              <span className="font-serif text-sm font-medium text-foreground">{profile.name}</span>
-              <span>Condensed Matter Physics · Philosophical Metaphysics</span>
-            </figcaption>
-          </figure>
         </div>
       </div>
     </section>

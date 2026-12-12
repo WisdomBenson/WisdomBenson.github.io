@@ -5,7 +5,7 @@ import Link from "next/link"
 import { EssayList } from "@/components/thought-lab"
 
 export const metadata: Metadata = {
-  title: "Philosophy & Essays",
+  title: "Essays",
   description: "Essays and published work by Wisdom Benson on metaphysics, commitment, scientific models, and AI in the workplace.",
 }
 
@@ -16,22 +16,21 @@ export default function ThoughtLabIndexPage() {
         <ArrowLeft className="size-4" aria-hidden="true" /> Home
       </Link>
       <div className="max-w-2xl">
-        <p className="eyebrow text-philosophy">Philosophy &amp; Essays</p>
-        <h1 className="mt-3 font-serif text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-foreground sm:text-5xl">
-          Essays and published work
+        <h1 className="font-serif text-4xl font-normal leading-[1.1] tracking-[-0.02em] text-foreground sm:text-5xl">
+          Essays
         </h1>
         <p className="mt-4 text-base leading-7 text-muted-foreground">
           Writing on value, agency, scientific models, and the future of work.
         </p>
       </div>
-      <h2 className="sr-only">Essays and articles</h2>
-      <EssayList className="mt-12" />
       <a
         href="/thought-lab/gaze-lab/"
-        className="mt-12 hidden text-sm text-muted-foreground underline-offset-4 hover:text-primary hover:underline [@media(min-width:1024px)_and_(pointer:fine)]:inline-flex"
+        className="mt-4 hidden min-h-10 items-center text-sm font-medium text-primary underline decoration-primary/50 underline-offset-4 hover:decoration-primary [@media(min-width:1024px)_and_(pointer:fine)]:inline-flex"
       >
         Interactive lab: Gaze-assisted reading →
       </a>
+      <h2 className="sr-only">Essays and articles</h2>
+      <EssayList className="mt-8" />
     </main>
   )
 }
