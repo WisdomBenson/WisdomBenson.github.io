@@ -20,7 +20,11 @@ function canStart() {
 export function GazeLab() {
   const available = useSyncExternalStore(subscribe, canStart, () => false)
   if (!available) {
-    return <p className="mt-5 text-sm text-muted-foreground">Gaze tracking requires a desktop browser with a webcam. You can still open the reading cards below.</p>
+    return (
+      <p className="mt-5 max-w-[56ch] text-base leading-7 text-muted-foreground">
+        Gaze tracking requires a desktop browser with a webcam. Tap Reading notes on any card below to open or close it.
+      </p>
+    )
   }
   return <Launcher />
 }
@@ -68,6 +72,13 @@ function Launcher() {
 
   return (
     <div className="mt-6">
+      <p className="mb-3 max-w-[56ch] text-base leading-7 text-muted-foreground">
+        Try scrolling and opening reading cards with your eyes. The lab uses a webcam to estimate where you look.
+      </p>
+      <p className="mb-3 max-w-[62ch] text-sm leading-6 text-muted-foreground">
+        Select Start gaze lab to review the privacy details before you decide whether to use your camera.
+        During tracking, look at a card to highlight it. With dwell enabled, hold your gaze to open its notes.
+      </p>
       <Dialog open={open} onOpenChange={changeOpen}>
         <DialogTrigger asChild>
           <Button ref={trigger} disabled={!!Session}>Start gaze lab</Button>

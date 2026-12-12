@@ -7,6 +7,7 @@ import { Reveal } from "@/components/reveal"
 const evidenceFigures = [
   {
     plate: "Plate 01",
+    heading: "ZnO surface passivation",
     title: "ZnO Quantum Dot Coordinate Map & Orbital Passivation Model",
     src: "/assets/zno-qd-coordinate-map-1400.webp",
     height: 1572,
@@ -17,6 +18,7 @@ const evidenceFigures = [
   },
   {
     plate: "Plate 02",
+    heading: "Raman spectrum at 488 nm",
     title: "Raman Spectrum under 488 nm Excitation",
     src: "/assets/raman-spectrum-488nm-rt-1400.webp",
     height: 955,
@@ -29,54 +31,38 @@ const evidenceFigures = [
 
 export function ResearchShowcase() {
   return (
-    <section id="research" className="surface-band section-block">
+    <section id="research" className="surface-band py-7 sm:py-10">
       <div className="site-shell">
-        <Reveal className="grid gap-6 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <p className="eyebrow text-quantum">Research Overview</p>
-            <h2 className="mt-3 max-w-2xl text-balance font-serif text-3xl font-normal leading-[1.12] tracking-[-0.015em] text-foreground sm:text-5xl">
-              Evidence from finite structures and measured spectra
-            </h2>
-          </div>
-          <p className="max-w-[56ch] text-base leading-7 text-muted-foreground lg:col-span-5 lg:justify-self-end">
-            The research combines electronic-structure calculations for finite ZnO systems with Raman and optical measurements, while related work examines composition-dependent response in lead–tin alloy perovskites.
-          </p>
-        </Reveal>
-
-        <div className="mt-12 grid gap-8 lg:grid-cols-2">
+        <p className="eyebrow text-quantum">Selected research</p>
+        <h2 className="mt-2 font-serif text-3xl font-normal leading-tight tracking-[-0.02em] sm:text-5xl">
+          Zinc oxide quantum dots
+        </h2>
+        <div className="mt-4 grid gap-8 lg:grid-cols-2 lg:gap-10">
           {evidenceFigures.map((figure) => (
             <Reveal key={figure.plate} className="h-full min-w-0">
-              <figure
-                data-slot="evidence-figure"
-                className="flex h-full flex-col rounded-2xl border border-border/80 bg-card p-4 shadow-[0_12px_36px_-22px_rgba(28,27,24,0.14)] sm:p-5"
-              >
-                <div className="relative aspect-[4/3] overflow-hidden rounded-xl bg-card">
-                  <Image
-                    src={figure.src}
-                    alt={figure.alt}
-                    fill
-                    sizes="(max-width: 1024px) 100vw, 48vw"
-                    className="object-contain p-2 sm:p-3"
-                  />
-                </div>
-                <figcaption className="mt-5 flex flex-1 flex-col border-t border-border/60 px-1 pt-5">
-                  <div className="flex items-center justify-between gap-3">
-                    <span className="font-mono text-[0.72rem] uppercase tracking-[0.14em] text-quantum">
-                      {figure.plate}
-                    </span>
-                    <FigureZoom
+              <figure data-slot="evidence-figure" className="flex h-full flex-col border-t border-border">
+                <div className="relative">
+                  <span className="flex min-h-11 items-center font-mono text-xs uppercase tracking-widest text-quantum">
+                    {figure.plate}
+                  </span>
+                  <h3 className="mb-3 font-serif text-xl font-medium leading-snug sm:text-2xl">
+                    {figure.heading}
+                  </h3>
+                  <div className="overflow-hidden rounded-lg bg-card lg:aspect-[4/3]">
+                    <Image
                       src={figure.src}
                       alt={figure.alt}
-                      title={figure.title}
-                      caption={figure.caption}
+                      width={1400}
                       height={figure.height}
+                      sizes="(max-width: 1023px) 100vw, 48vw"
+                      className="h-auto w-full object-contain p-2 lg:h-full"
                     />
                   </div>
-                  <h3 className="mt-2.5 font-serif text-xl font-medium leading-snug tracking-[-0.01em] text-foreground sm:text-2xl">
-                    {figure.title}
-                  </h3>
-                  <p className="mt-2.5 text-sm leading-6 text-muted-foreground">{figure.caption}</p>
-                  <div className="mt-4">
+                  <FigureZoom {...figure} />
+                </div>
+                <figcaption className="flex flex-1 flex-col pt-4">
+                  <p className="mb-4 text-sm leading-6 text-muted-foreground">{figure.caption}</p>
+                  <div className="mt-auto">
                     <CardDetails label="Figure notes">{figure.note}</CardDetails>
                   </div>
                 </figcaption>
@@ -84,6 +70,10 @@ export function ResearchShowcase() {
             </Reveal>
           ))}
         </div>
+        <p className="mt-8 max-w-[78ch] text-base leading-7 text-muted-foreground">
+          I use density functional theory (DFT) and the GW approximation to study finite ZnO systems.
+          I also study how composition affects the optical response of lead–tin alloy perovskites.
+        </p>
       </div>
     </section>
   )

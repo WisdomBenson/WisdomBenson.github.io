@@ -14,21 +14,15 @@ export default function GazeLabPage() {
   return (
     <main id="main-content" data-gaze-lab="" className="site-shell pb-24 pt-12 sm:pt-16">
       <Link href="/thought-lab/" prefetch={false} className="mb-8 inline-flex text-sm font-medium text-muted-foreground transition-colors hover:text-primary">
-        ← Thought Lab
+        ← All essays
       </Link>
       <header className="max-w-2xl">
         <h1 className="font-serif text-4xl font-normal tracking-tight sm:text-6xl">Gaze-assisted reading</h1>
-        <p className="mt-4 max-w-[56ch] text-base leading-7 text-muted-foreground">
-          Try scrolling and opening reading cards with your eyes. The lab uses a webcam to estimate where you look.
-        </p>
         <GazeLab />
       </header>
 
       <section aria-labelledby="sandbox-title" className="mt-20 border-t border-border pt-8 sm:mt-24">
         <h2 id="sandbox-title" className="font-serif text-3xl">Reading sandbox</h2>
-        <p className="mt-3 text-sm leading-6 text-muted-foreground">
-          Look at a card to highlight it. With dwell enabled, hold your gaze to open its notes. You can also open each card with its button.
-        </p>
         <div className="mt-12 grid gap-10 lg:grid-cols-2 lg:gap-[100px]">
           <SampleCard label="Plate 01" title="Reading a coordinate map" summary="A projected map can make a finite structure easier to compare.">
             Follow the dashed guides to locate the labeled coordinates before comparing the panels.

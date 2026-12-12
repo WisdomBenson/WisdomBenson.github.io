@@ -24,10 +24,13 @@ export function FigureZoom({
       <DialogTrigger asChild>
         <button
           type="button"
-          className="inline-flex items-center gap-1.5 rounded-md px-2 py-1 text-xs font-medium text-primary transition-colors hover:bg-quantum-muted focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+          aria-label={`Enlarge figure: ${title}`}
+          className="group absolute inset-0 flex cursor-zoom-in items-start justify-end rounded-lg text-sm font-medium text-primary focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-ring"
         >
-          <ZoomIn className="size-3.5" aria-hidden="true" />
-          Enlarge figure
+          <span className="inline-flex min-h-11 items-center gap-1.5 group-hover:underline">
+            <ZoomIn className="size-4" aria-hidden="true" />
+            Enlarge figure
+          </span>
         </button>
       </DialogTrigger>
       <DialogContent className="editorial-panel max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card sm:max-w-4xl">
