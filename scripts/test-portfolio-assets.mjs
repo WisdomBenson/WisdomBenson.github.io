@@ -30,6 +30,12 @@ try {
 
   await checkResearchAssets(page, origin)
   assert.equal(await page.title(), "Wisdom Benson | Physics & Philosophy")
+  const contact = page.locator("#contact")
+  const mailto = await contact.getByRole("link", { name: "Email me" }).getAttribute("href")
+  assert.match(mailto ?? "", /^mailto:[^\s@]+@[^\s@]+$/)
+  assert.ok(!(await contact.innerText()).includes(mailto.slice("mailto:".length)),
+    "Contact address must not be printed on the page")
+  assert.equal(await contact.getByRole("button", { name: "Copy email" }).count(), 0)
   const images = page.locator("img")
   assert.ok(await images.count() >= 3, "Expected the portrait and both research figures")
   for (const image of await images.all()) {

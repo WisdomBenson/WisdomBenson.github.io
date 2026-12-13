@@ -1,7 +1,6 @@
 "use client"
 
-import { ArrowUp, ArrowUpRight, Copy, Download, Mail } from "lucide-react"
-import { toast } from "sonner"
+import { ArrowUp, ArrowUpRight, Download, Mail } from "lucide-react"
 
 import { SiteFooterBar } from "@/components/site-footer-bar"
 import { Button } from "@/components/ui/button"
@@ -17,15 +16,6 @@ const profileLinks = [
 ]
 
 export function ContactFooter() {
-  async function copyEmail() {
-    try {
-      await navigator.clipboard.writeText(profile.email)
-      toast.success("Email copied", { description: profile.email })
-    } catch {
-      toast.error("Could not copy the address. Select the email above to copy it.")
-    }
-  }
-
   return (
     <footer id="contact" className="surface-band border-b-0 pt-16 sm:pt-24">
       <div className="site-shell">
@@ -41,12 +31,9 @@ export function ContactFooter() {
           </div>
 
           <div className="flex flex-col gap-3 lg:col-span-5">
-            <p className="select-all wrap-anywhere text-sm font-medium text-foreground">
-              {profile.email}
-            </p>
             <div className="grid gap-2.5 sm:grid-cols-2 lg:grid-cols-1">
               <Button
-                className="h-11 justify-between rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90 sm:col-span-2 lg:col-span-1"
+                className="h-11 justify-between rounded-xl bg-primary px-4 text-sm font-medium text-primary-foreground hover:bg-primary/90"
                 asChild
               >
                 <a href={`mailto:${profile.email}`}>
@@ -56,16 +43,6 @@ export function ContactFooter() {
                   </span>
                   <ArrowUpRight className="size-4 opacity-80" aria-hidden="true" />
                 </a>
-              </Button>
-              <Button
-                variant="outline"
-                className="h-11 justify-between rounded-xl border-border bg-card px-4 text-sm font-medium text-foreground shadow-none hover:border-primary/40 hover:bg-card hover:text-primary"
-                onClick={copyEmail}
-              >
-                <span className="inline-flex items-center gap-2.5">
-                  <Copy className="size-4" aria-hidden="true" />
-                  Copy email
-                </span>
               </Button>
               <Button
                 variant="outline"
