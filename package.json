@@ -7,11 +7,12 @@
     "check:copy": "node scripts/check-copy.mjs",
     "test:gaze": "node scripts/test-gaze.mjs",
     "test:ui": "node scripts/test-ui.mjs",
-    "dev": "next dev",
-    "build": "next build",
+    "dev": "node scripts/stage-portfolio-fonts.mjs && node scripts/stage-research-fallbacks.mjs && next dev",
+    "build": "node scripts/stage-portfolio-fonts.mjs && node scripts/stage-research-fallbacks.mjs && next build",
     "start": "next start",
     "lint": "eslint . --max-warnings=0",
-    "typecheck": "tsc --noEmit"
+    "typecheck": "tsc --noEmit",
+    "test:assets": "node scripts/test-portfolio-assets.mjs"
   },
   "dependencies": {
     "@fontsource-variable/geist": "^5.2.9",
@@ -48,6 +49,7 @@
     "eslint": "^9.39.2",
     "eslint-config-next": "16.3.0",
     "playwright": "1.65.1",
+    "sharp": "0.35.3",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.59.2"
   }

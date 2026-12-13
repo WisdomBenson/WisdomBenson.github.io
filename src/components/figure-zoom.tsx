@@ -1,19 +1,21 @@
 "use client"
 
 import { ArrowUpRight, ZoomIn } from "lucide-react"
-import Image from "next/image"
+import { ResearchPlateImage } from "@/components/research-plate-image"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog"
 
 export function FigureZoom({
   src,
+  fallbackSrc,
   alt,
   title,
   caption,
   height,
 }: {
   src: string
+  fallbackSrc: string
   alt: string
   title: string
   caption: string
@@ -38,8 +40,9 @@ export function FigureZoom({
           <DialogTitle className="font-serif text-xl font-medium leading-snug">{title}</DialogTitle>
         </DialogHeader>
         <div className="rounded-xl bg-card p-2">
-          <Image
+          <ResearchPlateImage
             src={src}
+            fallbackSrc={fallbackSrc}
             alt={alt}
             width={1400}
             height={height}
@@ -49,7 +52,7 @@ export function FigureZoom({
         </div>
         <DialogDescription className="leading-relaxed">{caption}</DialogDescription>
         <Button variant="outline" size="sm" className="justify-self-center rounded-full" asChild>
-          <a href={src} target="_blank" rel="noreferrer">
+          <a href={fallbackSrc} target="_blank" rel="noreferrer">
             Open full-resolution image <ArrowUpRight data-icon="inline-end" aria-hidden="true" />
           </a>
         </Button>

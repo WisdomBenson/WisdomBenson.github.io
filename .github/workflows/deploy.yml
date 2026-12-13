@@ -58,11 +58,17 @@ jobs:
           GAZE_CHROME_CHANNEL: chromium
         run: pnpm test:ui
 
+      - name: Verify font and research image decoding
+        env:
+          GAZE_CHROME_CHANNEL: chromium
+        run: pnpm test:assets
+
       - name: Upload GitHub Pages artifact
         if: github.event_name == 'push'
         uses: actions/upload-pages-artifact@v5
         with:
           path: ./out
+          include-hidden-files: true
 
   deploy:
     needs: build

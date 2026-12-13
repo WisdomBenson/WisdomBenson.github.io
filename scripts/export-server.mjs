@@ -7,7 +7,7 @@ const out = fileURLToPath(new URL("../out", import.meta.url))
 const contentTypes = {
   ".html": "text/html", ".css": "text/css", ".js": "application/javascript",
   ".mjs": "application/javascript", ".wasm": "application/wasm", ".json": "application/json",
-  ".txt": "text/plain", ".woff2": "font/woff2", ".pdf": "application/pdf",
+  ".txt": "text/plain", ".woff2": "font/woff2", ".pdf": "application/pdf", ".webp": "image/webp", ".png": "image/png", ".jpeg": "image/jpeg",
 }
 export const server = createServer(async (request, response) => {
   const pathname = new URL(request.url, "http://localhost").pathname
