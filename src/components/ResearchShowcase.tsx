@@ -1,6 +1,5 @@
-import Image from "next/image"
-
 import { FigureZoom } from "@/components/figure-zoom"
+import { ResearchPlateImage } from "@/components/research-plate-image"
 import { CardDetails } from "@/components/card-details"
 import { Reveal } from "@/components/reveal"
 
@@ -10,6 +9,7 @@ const evidenceFigures = [
     heading: "ZnO surface passivation",
     title: "ZnO Quantum Dot Coordinate Map & Orbital Passivation Model",
     src: "/assets/zno-qd-coordinate-map-1400.webp",
+    fallbackSrc: "/assets/zno-qd-coordinate-map-1400.png",
     height: 1572,
     note: "Use the dashed row and column guides to locate the labeled coordinates in each panel.",
     alt: "Four-panel coordinate map comparing hydroxyl- and acetate-passivated zinc oxide quantum dots",
@@ -21,6 +21,7 @@ const evidenceFigures = [
     heading: "Raman spectrum at 488 nm",
     title: "Raman Spectrum under 488 nm Excitation",
     src: "/assets/raman-spectrum-488nm-rt-1400.webp",
+    fallbackSrc: "/assets/raman-spectrum-488nm-rt-1400.png",
     height: 955,
     note: "Compare peak positions along the Raman shift axis and relative intensities on the vertical axis.",
     alt: "Raman spectrum of zinc oxide quantum dots under 488 nanometer excitation, plotted as intensity against Raman shift",
@@ -49,8 +50,9 @@ export function ResearchShowcase() {
                     {figure.heading}
                   </h3>
                   <div className="overflow-hidden rounded-lg bg-card lg:aspect-[4/3]">
-                    <Image
+                    <ResearchPlateImage
                       src={figure.src}
+                      fallbackSrc={figure.fallbackSrc}
                       alt={figure.alt}
                       width={1400}
                       height={figure.height}
