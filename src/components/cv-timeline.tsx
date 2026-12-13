@@ -101,6 +101,7 @@ export function CVTimeline() {
         </div>
         <nav aria-label="CV shortcuts" className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium text-primary">
           <a href="#recognition" className="inline-flex min-h-10 items-center underline underline-offset-4">Recognition &amp; certificates</a>
+          <a href="#professional-development" className="inline-flex min-h-10 items-center underline underline-offset-4">Professional development</a>
           <a href="#toolkit" className="inline-flex min-h-10 items-center underline underline-offset-4">Toolkit</a>
         </nav>
 
@@ -168,6 +169,25 @@ export function CVTimeline() {
           </TabsContent>
         </Tabs>
 
+        <section aria-labelledby="professional-development" className="mt-12">
+          <h3 id="professional-development" className="eyebrow text-muted-foreground">Professional development</h3>
+          <article className="mt-4 grid gap-3 border-y border-border py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+            <div>
+              <h4 className="font-serif text-xl font-medium text-foreground">CUDA Programming and Scientific GPU Computing</h4>
+              <p className="mt-1 text-sm text-muted-foreground">AI-assisted learning · December 2026 · Six-month curriculum</p>
+              <p className="mt-2 text-sm leading-6 text-muted-foreground">Final project: a GPU phonon eigensolver and a validated matrix-free benchmark on SDSC Expanse.</p>
+            </div>
+            <a
+              href="/assets/certificates/cuda-scientific-gpu-learning-2026.pdf"
+              target="_blank"
+              rel="noreferrer"
+              className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-primary underline underline-offset-4"
+            >
+              Learning record (PDF) <ArrowUpRight className="size-3.5" aria-hidden="true" />
+            </a>
+          </article>
+        </section>
+
         <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
           <div>
             <h3 id="toolkit" className="eyebrow text-muted-foreground">Computational toolkit</h3>
@@ -188,6 +208,13 @@ export function CVTimeline() {
                 </div>
               ))}
             </dl>
+            <div className="mt-8">
+              <h4 className="text-sm font-semibold text-foreground">GPU computing projects</h4>
+              <ul className="mt-2 space-y-2 text-sm leading-6 text-muted-foreground">
+                <li><span className="font-medium text-foreground">Completed:</span> Built and validated a double-precision CUDA phonon eigensolver and matrix-free benchmark for a diatomic test chain on SDSC Expanse.</li>
+                <li><span className="font-medium text-foreground">Planned dissertation work:</span> Validate imported ZnO/ZnS DFPT eigenpairs, quantify core, interface, and surface contributions, and compare modes with experimental Raman data.</li>
+              </ul>
+            </div>
           </div>
 
           <div>

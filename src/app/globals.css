@@ -44,6 +44,8 @@
 }
 
 :root {
+  --font-newsreader: "Newsreader";
+  --font-jakarta: "Plus Jakarta Sans Variable";
   color-scheme: light;
   --radius: 0.75rem;
   --background: #faf8f4;

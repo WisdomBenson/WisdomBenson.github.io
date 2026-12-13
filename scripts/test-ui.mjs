@@ -133,7 +133,12 @@ try {
     await tab()
     assert.ok(await focused(certificates.first()))
     assert.match(await certificates.first().getAttribute("href"), /elsevier-jpcs-reviewer-recognition/)
-    for (const link of [hero.locator("a[download]"), ...(await certificates.all())]) {
+    const development = page.locator('#cv section[aria-labelledby="professional-development"]')
+    await development.getByRole("heading", { name: "Professional development" }).waitFor()
+    assert.match(await development.innerText(), /AI-assisted learning/)
+    const learningRecord = development.getByRole("link", { name: "Learning record (PDF)" })
+    assert.equal(await learningRecord.getAttribute("href"), "/assets/certificates/cuda-scientific-gpu-learning-2026.pdf")
+    for (const link of [hero.locator("a[download]"), ...(await certificates.all()), learningRecord]) {
       const asset = await page.request.get(origin + await link.getAttribute("href"))
       assert.equal(asset.status(), 200)
       assert.match(asset.headers()["content-type"], /^application\/pdf\b/)
