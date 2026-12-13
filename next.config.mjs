@@ -1,4 +1,6 @@
 import createMDX from "@next/mdx"
+import { PHASE_DEVELOPMENT_SERVER } from "next/constants.js"
+import { portfolioReleasePrefix } from "./scripts/portfolio-release.mjs"
 
 const withMDX = createMDX({
   options: {
@@ -7,7 +9,8 @@ const withMDX = createMDX({
   },
 })
 
-export default withMDX({
+const configure = phase => withMDX({
+  assetPrefix: phase === PHASE_DEVELOPMENT_SERVER ? undefined : portfolioReleasePrefix(),
   output: "export",
   pageExtensions: ["js", "jsx", "md", "mdx", "ts", "tsx"],
   images: {
@@ -15,3 +18,5 @@ export default withMDX({
   },
   trailingSlash: true,
 })
+
+export default configure
