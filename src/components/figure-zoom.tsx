@@ -1,6 +1,8 @@
 "use client"
 
 import { ArrowUpRight, ZoomIn } from "lucide-react"
+import { useRef } from "react"
+
 import { ResearchPlateImage } from "@/components/research-plate-image"
 
 import { Button } from "@/components/ui/button"
@@ -21,6 +23,8 @@ export function FigureZoom({
   caption: string
   height: number
 }) {
+  const panel = useRef<HTMLDivElement>(null)
+
   return (
     <Dialog>
       <DialogTrigger asChild>
@@ -35,11 +39,18 @@ export function FigureZoom({
           </span>
         </button>
       </DialogTrigger>
-      <DialogContent className="editorial-panel max-h-[calc(100dvh-2rem)] overflow-y-auto bg-card sm:max-w-4xl">
+      <DialogContent
+        ref={panel}
+        className="editorial-panel max-h-[calc(100dvh-2rem)] grid-rows-[auto_minmax(0,1fr)_auto_auto] overflow-y-auto bg-card sm:max-w-4xl [@media(max-height:32rem)]:grid-rows-[auto_auto_auto_auto]"
+        onOpenAutoFocus={(event) => {
+          event.preventDefault()
+          panel.current?.focus({ preventScroll: true })
+        }}
+      >
         <DialogHeader className="pr-8">
           <DialogTitle className="font-serif text-xl font-medium leading-snug">{title}</DialogTitle>
         </DialogHeader>
-        <div className="rounded-xl bg-card p-2">
+        <div className="flex min-h-0 max-h-[62dvh] items-center justify-center rounded-xl bg-card p-2 [@media(max-height:32rem)]:min-h-[min(40dvh,12rem)]">
           <ResearchPlateImage
             src={src}
             fallbackSrc={fallbackSrc}
@@ -47,7 +58,7 @@ export function FigureZoom({
             width={1400}
             height={height}
             sizes="(max-width: 900px) 100vw, 850px"
-            className="mx-auto h-auto max-h-[calc(100dvh-13rem)] w-auto max-w-full object-contain"
+            className="h-auto max-h-full w-auto max-w-full object-contain"
           />
         </div>
         <DialogDescription className="leading-relaxed">{caption}</DialogDescription>
