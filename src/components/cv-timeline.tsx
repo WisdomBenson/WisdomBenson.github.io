@@ -208,6 +208,13 @@ export function CVTimeline() {
                 </div>
               ))}
             </dl>
+            <div className="mt-8">
+              <h4 className="text-sm font-semibold text-foreground">GPU computing projects</h4>
+              <ul className="mt-2 space-y-2 text-sm leading-6 text-muted-foreground">
+                <li><span className="font-medium text-foreground">Completed:</span> Built and validated a double-precision CUDA phonon eigensolver and matrix-free benchmark for a diatomic test chain on SDSC Expanse.</li>
+                <li><span className="font-medium text-foreground">Planned dissertation work:</span> Validate imported ZnO/ZnS DFPT eigenpairs, quantify core, interface, and surface contributions, and compare modes with experimental Raman data.</li>
+              </ul>
+            </div>
           </div>
 
           <div>
