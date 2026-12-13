@@ -49,7 +49,7 @@ export function ResearchShowcase() {
                   <h3 className="mb-3 font-serif text-xl font-medium leading-snug sm:text-2xl">
                     {figure.heading}
                   </h3>
-                  <div className="overflow-hidden rounded-lg bg-card lg:aspect-[4/3]">
+                  <div className="relative overflow-hidden rounded-lg bg-card lg:aspect-[4/3]">
                     <ResearchPlateImage
                       src={figure.src}
                       fallbackSrc={figure.fallbackSrc}
@@ -59,6 +59,7 @@ export function ResearchShowcase() {
                       sizes="(max-width: 1023px) 100vw, 48vw"
                       className="h-auto w-full object-contain p-2 lg:h-full"
                     />
+                    <span aria-hidden="true" className="pointer-events-none absolute inset-px rounded-[inherit] ring-1 ring-border/50" />
                   </div>
                   <FigureZoom {...figure} />
                 </div>

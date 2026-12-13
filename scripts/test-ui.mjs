@@ -1,5 +1,6 @@
 // Run after pnpm build. No camera access or external browser session needed.
 import assert from "node:assert/strict"
+import { readFile } from "node:fs/promises"
 import { chromium } from "playwright"
 import { origin, server } from "./export-server.mjs"
 
@@ -8,11 +9,14 @@ try {
   browser = await chromium.launch({ channel: process.env.GAZE_CHROME_CHANNEL ?? "chrome" })
   const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" })
   page.setDefaultTimeout(8000)
+  const essaysExport = await readFile(new URL("../out/thought-lab/index.html", import.meta.url), "utf8")
+  assert.match(essaysExport, /<title>[^<]+<\/title>/, "Thought Lab export needs a title")
+  assert.match(essaysExport, /<h1[^>]*>Essays<\/h1>/, "Thought Lab body must be rendered, not a client shell")
   const errors = []
   page.on("pageerror", error => errors.push(error.message))
   const missingURL = origin + "/missing-portfolio-page/"
   page.on("console", message => {
-    if (message.type() !== "error") return
+    if (message.type() !== "error" && !/Failed to decode downloaded font|OTS parsing error/i.test(message.text())) return
     if (message.location().url === missingURL && /404/.test(message.text())) return
     errors.push(`${message.location().url}: ${message.text()}`)
   })
@@ -46,7 +50,7 @@ try {
     assert.ok(await focused(page.getByRole("link", { name: "Download CV" })))
   }
 
-  async function checkDialog(trigger) {
+  async function checkDialog(trigger, onOpen) {
     await trigger.press("Enter")
     await dialog.waitFor()
     assert.ok(await dialog.evaluate(el => {
@@ -54,9 +58,38 @@ try {
       return box.top >= 0 && box.bottom <= innerHeight && el.scrollWidth <= el.clientWidth &&
         (el.scrollHeight <= el.clientHeight || getComputedStyle(el).overflowY === "auto")
     }), "Dialog must fit the viewport and allow scrolling to any overflowing controls")
+    await onOpen?.()
     await page.keyboard.press("Escape")
     await dialog.waitFor({ state: "detached" })
     await trigger.and(page.locator(":focus")).waitFor()
+  }
+
+  async function checkEssayNavigation(width, current) {
+    const isMobile = width < 1024
+    if (isMobile) {
+      await menu.click()
+      await dialog.waitFor()
+    }
+    const navigation = page.getByRole("navigation", { name: isMobile ? "Mobile navigation" : "Primary navigation" })
+    const link = navigation.getByRole("link", { name: "Essays" })
+    assert.equal(await link.getAttribute("aria-current"), current)
+    assert.ok(await link.evaluate(el => el.classList.contains("text-primary") &&
+      getComputedStyle(el).textDecorationLine.includes("underline")))
+    if (isMobile) {
+      await page.keyboard.press("Escape")
+      await dialog.waitFor({ state: "detached" })
+    }
+  }
+
+  async function checkTabSpacing(section) {
+    const tabs = page.locator(`${section} [role=tab]`)
+    assert.ok(await tabs.evaluateAll(elements => {
+      const boxes = elements.map(el => el.getBoundingClientRect())
+      return boxes.every((a, i) => boxes.slice(i + 1).every(b => {
+        if (Math.abs(a.top - b.top) < 2) return a.right <= b.left + 1 || b.right <= a.left + 1
+        return a.bottom + 2 <= b.top || b.bottom + 2 <= a.top
+      }))
+    }), `Wrapped tabs must leave room for underlines in ${section}`)
   }
 
   await page.goto(origin, { waitUntil: "networkidle" })
@@ -103,6 +136,8 @@ try {
     await page.goto(origin, { waitUntil: "networkidle" })
     const hero = page.locator("#top")
     assert.equal(await hero.locator("h1").innerText(), "Wisdom Benson")
+    assert.ok(await hero.getByRole("img", { name: "Portrait of Wisdom Benson" }).evaluate(img =>
+      getComputedStyle(img.parentElement).boxShadow !== "none"), "The portrait should have a visible warm frame")
     assert.equal(await hero.locator("a[download]").getAttribute("href"), "/wisdom-benson-resume.pdf")
     assert.ok(await page.locator("#research img").first().evaluate(img => img.getBoundingClientRect().top < innerHeight))
 
@@ -110,14 +145,37 @@ try {
     await checkSection("research")
     const figures = page.getByRole("button", { name: "Enlarge figure" })
     assert.equal(await figures.count(), 2)
+    const frames = page.locator('#research span[class~="ring-border/50"]')
+    assert.equal(await frames.count(), 2)
+    assert.ok(await frames.evaluateAll(elements => elements.every(el => getComputedStyle(el).boxShadow !== "none")))
     for (const trigger of await figures.all()) {
-      await checkDialog(trigger)
+      await checkDialog(trigger, async () => {
+        const figure = dialog.getByRole("img")
+        await figure.evaluate(img => img.decode())
+        assert.ok(await figure.evaluate(img => img.naturalWidth > 0 &&
+          img.getBoundingClientRect().height <= innerHeight * 0.62 + 1), "The figure must fit the 62dvh limit")
+        assert.ok(await dialog.evaluate(el => el.scrollHeight <= el.clientHeight + 1), "No inner scroll in standard desktop/mobile views")
+        assert.ok(await dialog.getByRole("link", { name: /Open full-resolution image/ }).evaluate(link => {
+          const box = link.getBoundingClientRect()
+          return box.top >= 0 && box.bottom <= innerHeight
+        }), "Full-resolution link must be inside the viewport")
+      })
     }
     await hero.getByRole("link", { name: "Publications" }).press("Enter")
     await checkSection("publications")
+    await checkTabSpacing("#publications")
+    await checkTabSpacing("#cv")
     const records = page.locator("#publications article")
     assert.equal(await records.count(), 7)
     assert.ok(await records.first().getByText("Copy DOI").evaluate(el => el.getBoundingClientRect().bottom < innerHeight))
+    for (const name of ["Copy DOI", "Cite / BibTeX"]) {
+      assert.ok(await records.first().getByRole("button", { name }).evaluate(el =>
+        el.getBoundingClientRect().height >= 36 &&
+        parseFloat(getComputedStyle(el).paddingTop) >= 6 &&
+        parseFloat(getComputedStyle(el).paddingBottom) >= 6), `${name} must have comfortable tap padding`)
+    }
+    const clearSearch = page.getByRole("button", { name: "Clear publication search" })
+    assert.equal(await clearSearch.count(), 0)
     await page.locator("#publications [role=tab]").first().press("ArrowRight")
     await page.getByRole("tab", { name: /Journal Articles/, selected: true }).waitFor()
     assert.equal(await records.count(), 4)
@@ -126,6 +184,12 @@ try {
     await page.getByText("1 record shown", { exact: true }).waitFor({ state: "attached" })
     assert.equal(await records.count(), 1)
     await checkDialog(records.getByText("Cite / BibTeX"))
+    await clearSearch.press("Enter")
+    assert.equal(await page.getByRole("searchbox").evaluate(input => input.value), "")
+    assert.ok(await focused(page.getByRole("searchbox")))
+    await page.getByText("4 records shown", { exact: true }).waitFor({ state: "attached" })
+    assert.equal(await records.count(), 4)
+    assert.equal(await clearSearch.count(), 0)
 
     await page.locator('#cv a[href="#recognition"]').press("Enter")
     const certificates = page.locator("#cv").getByRole("link", { name: /Certificate \(PDF\)/ })
@@ -148,9 +212,14 @@ try {
     await hero.getByRole("link", { name: "Essays" }).press("Enter")
     await page.waitForURL(origin + "/thought-lab/")
     assert.equal(await page.getByRole("heading", { level: 1 }).innerText(), "Essays")
+    assert.match(await page.title(), /Essays.*Wisdom Benson/)
+    assert.equal(await page.locator("main article").count(), 4)
+    await checkEssayNavigation(width, "page")
     const gazeEntry = page.getByRole("link", { name: /Interactive lab: Gaze-assisted reading/ })
     assert.equal(await gazeEntry.isVisible(), width >= 1024)
     await page.locator('a[href="/thought-lab/ai-utopia-or-dystopia/"]').press("Enter")
+    await page.waitForURL(origin + "/thought-lab/ai-utopia-or-dystopia/")
+    await checkEssayNavigation(width, "location")
     if (width < 1024) {
       const toggle = page.getByRole("button", { name: "On this page" })
       await toggle.waitFor()

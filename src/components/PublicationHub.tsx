@@ -1,7 +1,7 @@
 "use client"
 
 import { useDeferredValue, useMemo, useRef, useState } from "react"
-import { ArrowUpRight, BookOpenText, Copy, Search, SearchX } from "lucide-react"
+import { ArrowUpRight, BookOpenText, Copy, Search, SearchX, X } from "lucide-react"
 import { toast } from "sonner"
 
 import { BibTeXModal } from "@/components/BibTeXModal"
@@ -122,7 +122,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
             <AuthorList authors={publication.authors} />
             <p className="mt-0.5 text-sm italic leading-6 text-muted-foreground">{publication.venue}</p>
 
-            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-0.5 text-[0.8125rem]">
+            <div className="mt-2 flex flex-wrap items-center gap-x-5 gap-y-1 text-[0.8125rem]">
               {publication.doi ? (
                 <>
                   <a
@@ -137,7 +137,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
                   <button
                     type="button"
                     onClick={() => onCopyDoi(publication)}
-                    className="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                    className="inline-flex min-h-10 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   >
                     <Copy className="size-3.5" aria-hidden="true" />
                     Copy DOI
@@ -158,7 +158,7 @@ function PublicationList({ items, onCite, onCopyDoi }: PublicationListProps) {
               <button
                 type="button"
                 onClick={(event) => onCite(publication, event.currentTarget)}
-                className="inline-flex min-h-9 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                className="inline-flex min-h-10 items-center gap-1.5 py-1.5 font-medium text-primary transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <BookOpenText className="size-3.5" aria-hidden="true" />
                 Cite / BibTeX
@@ -176,6 +176,7 @@ export function PublicationHub() {
   const [query, setQuery] = useState("")
   const [selectedPublication, setSelectedPublication] = useState<Publication | null>(null)
   const citationTrigger = useRef<HTMLButtonElement>(null)
+  const searchInput = useRef<HTMLInputElement>(null)
   const deferredQuery = useDeferredValue(query)
 
   const searchResults = useMemo(
@@ -213,7 +214,7 @@ export function PublicationHub() {
           className="mt-5 flex-col sm:mt-8"
         >
           <div className="grid gap-3 border-b border-border/80 pb-4 xl:grid-cols-[1fr_20rem] xl:items-end">
-            <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-3 gap-y-0 p-0 max-[360px]:gap-x-2 sm:gap-x-6">
+            <TabsList variant="line" className="h-auto w-full flex-wrap justify-start gap-x-3 gap-y-1.5 p-0 max-[360px]:gap-x-2 sm:gap-x-6">
               {filters.map((filter) => (
                 <TabsTrigger
                   key={filter.value}
@@ -226,20 +227,35 @@ export function PublicationHub() {
               ))}
             </TabsList>
 
-            <label className="relative block">
-              <span className="sr-only">Search publications</span>
+            <div className="relative">
+              <label htmlFor="publication-search" className="sr-only">Search publications</label>
               <Search
                 className="pointer-events-none absolute left-3 top-1/2 size-4 -translate-y-1/2 text-muted-foreground"
                 aria-hidden="true"
               />
               <Input
+                id="publication-search"
+                ref={searchInput}
                 value={query}
                 onChange={(event) => setQuery(event.target.value)}
                 placeholder="Search title, author, DOI, keyword..."
-                className="h-10 rounded-full border-border/90 bg-card pl-9 text-sm shadow-none focus-visible:border-primary"
+                className="h-10 rounded-full border-border/90 bg-card pl-9 pr-12 text-sm shadow-none focus-visible:border-primary [&::-webkit-search-cancel-button]:appearance-none"
                 type="search"
               />
-            </label>
+              {query.length > 0 && (
+                <button
+                  type="button"
+                  aria-label="Clear publication search"
+                  className="absolute right-1 top-1/2 inline-flex size-9 -translate-y-1/2 items-center justify-center rounded-full text-muted-foreground hover:bg-muted hover:text-primary focus-visible:outline-2 focus-visible:outline-ring"
+                  onClick={() => {
+                    setQuery("")
+                    searchInput.current?.focus()
+                  }}
+                >
+                  <X className="size-4" aria-hidden="true" />
+                </button>
+              )}
+            </div>
           </div>
 
           <p className="sr-only" role="status" aria-live="polite">

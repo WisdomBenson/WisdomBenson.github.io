@@ -108,7 +108,7 @@ export function CVTimeline() {
         <Tabs defaultValue="experience" className="mt-5 min-w-0 flex-col">
           <TabsList
             variant="line"
-            className="h-auto w-full flex-wrap justify-start gap-x-7 gap-y-2 border-b border-border/80 px-0 pb-3 pt-0"
+            className="h-auto w-full flex-wrap justify-start gap-x-4 gap-y-2 border-b sm:gap-x-7 border-border/80 px-0 pb-3 pt-0"
           >
             <TabsTrigger
               value="experience"

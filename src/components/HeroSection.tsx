@@ -23,7 +23,7 @@ export function HeroSection() {
             {profile.name}
           </h1>
         </div>
-        <div className="relative col-start-2 row-start-1 aspect-[4/5] overflow-hidden rounded-xl sm:row-span-2 sm:aspect-[10/11]">
+        <div className="relative col-start-2 row-start-1 aspect-[4/5] overflow-hidden rounded-xl ring-1 ring-border/70 sm:row-span-2 sm:aspect-[10/11]">
           <Image
             src={profile.portrait}
             alt="Portrait of Wisdom Benson"

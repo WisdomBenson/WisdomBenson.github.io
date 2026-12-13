@@ -16,6 +16,7 @@ import {
   SheetTrigger,
 } from "@/components/ui/sheet"
 import { profile } from "@/content/profile"
+import { cn } from "@/lib/utils"
 
 const navigation: { label: string; mobileLabel?: string; href: string }[] = [
   { label: "Research", mobileLabel: "Research figures", href: "/#research" },
@@ -26,7 +27,13 @@ const navigation: { label: string; mobileLabel?: string; href: string }[] = [
 
 export function SiteHeader() {
   // Native fragments move the keyboard’s next Tab stop to the linked section.
-  const SectionLink = usePathname() === "/" ? "a" : Link
+  const pathname = usePathname()
+  const SectionLink = pathname === "/" ? "a" : Link
+  const currentFor = (href: string) => {
+    if (href !== "/thought-lab/") return undefined
+    if (pathname === "/thought-lab" || pathname === href) return "page"
+    return pathname.startsWith(href) ? "location" : undefined
+  }
   const [open, setOpen] = useState(false)
   const desktopNav = useRef<HTMLElement>(null)
   const followingLink = useRef(false)
@@ -63,7 +70,11 @@ export function SiteHeader() {
             <a
               key={item.href}
               href={item.href}
-              className="text-sm font-medium text-muted-foreground transition-colors hover:text-primary underline-offset-8 hover:underline focus-visible:underline active:underline"
+              aria-current={currentFor(item.href)}
+              className={cn(
+                "text-sm font-medium transition-colors underline-offset-8 hover:text-primary hover:underline focus-visible:underline active:underline",
+                currentFor(item.href) ? "text-primary underline" : "text-muted-foreground",
+              )}
             >
               {item.label}
             </a>
@@ -110,7 +121,11 @@ export function SiteHeader() {
                       onClick={(event) => {
                         followingLink.current = !(event.metaKey || event.ctrlKey || event.shiftKey || event.altKey)
                       }}
-                      className="flex min-h-12 items-center border-b border-border/60 px-3 text-base font-medium text-foreground transition-colors hover:text-primary"
+                      aria-current={currentFor(item.href)}
+                      className={cn(
+                        "flex min-h-12 items-center border-b border-border/60 px-3 text-base font-medium transition-colors hover:text-primary underline-offset-4",
+                        currentFor(item.href) ? "text-primary underline" : "text-foreground",
+                      )}
                     >
                       {item.mobileLabel ?? item.label}
                     </a>
