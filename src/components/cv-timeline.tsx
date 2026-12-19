@@ -6,6 +6,21 @@ import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { conferences, education, experience, profile } from "@/content/profile"
 
+const learningRecords = [
+  {
+    title: "CUDA Programming and Scientific GPU Computing",
+    summary: "AI-assisted learning · December 2026 · Six-month curriculum",
+    detail: "Final project: a GPU phonon eigensolver and a validated matrix-free benchmark on SDSC Expanse.",
+    href: "/assets/certificates/cuda-scientific-gpu-learning-2026.pdf",
+  },
+  {
+    title: "OCaml Programming: Beginner to Advanced",
+    summary: "Self-directed learning with ChatGPT · December 2026 · 180 lessons",
+    detail: "Topics included functional programming, modules and functors, numerical algorithms, testing, and CUDA interoperability.",
+    href: "/assets/certificates/ocaml-programming-learning-2026.pdf",
+  },
+]
+
 const toolkitGroups = [
   {
     category: "First-Principles & DFT",
@@ -171,21 +186,26 @@ export function CVTimeline() {
 
         <section aria-labelledby="professional-development" className="mt-12">
           <h3 id="professional-development" className="eyebrow text-muted-foreground">Professional development</h3>
-          <article className="mt-4 grid gap-3 border-y border-border py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
-            <div>
-              <h4 className="font-serif text-xl font-medium text-foreground">CUDA Programming and Scientific GPU Computing</h4>
-              <p className="mt-1 text-sm text-muted-foreground">AI-assisted learning · December 2026 · Six-month curriculum</p>
-              <p className="mt-2 text-sm leading-6 text-muted-foreground">Final project: a GPU phonon eigensolver and a validated matrix-free benchmark on SDSC Expanse.</p>
-            </div>
-            <a
-              href="/assets/certificates/cuda-scientific-gpu-learning-2026.pdf"
-              target="_blank"
-              rel="noreferrer"
-              className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-primary underline underline-offset-4"
-            >
-              Learning record (PDF) <ArrowUpRight className="size-3.5" aria-hidden="true" />
-            </a>
-          </article>
+          <div className="mt-4 divide-y divide-border border-y border-border">
+            {learningRecords.map((record) => (
+              <article key={record.href} className="grid gap-3 py-5 sm:grid-cols-[minmax(0,1fr)_auto] sm:items-center">
+                <div>
+                  <h4 className="font-serif text-xl font-medium text-foreground">{record.title}</h4>
+                  <p className="mt-1 text-sm text-muted-foreground">{record.summary}</p>
+                  <p className="mt-2 text-sm leading-6 text-muted-foreground">{record.detail}</p>
+                </div>
+                <a
+                  href={record.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  className="inline-flex min-h-10 items-center gap-1 text-sm font-medium text-primary underline underline-offset-4"
+                >
+                  Learning record (PDF)<span className="sr-only"> for {record.title}</span>
+                  <ArrowUpRight className="size-3.5" aria-hidden="true" />
+                </a>
+              </article>
+            ))}
+          </div>
         </section>
 
         <div className="mt-12 grid gap-10 md:grid-cols-2 md:gap-14">
