@@ -197,16 +197,30 @@ try {
     await tab()
     assert.ok(await focused(certificates.first()))
     assert.match(await certificates.first().getAttribute("href"), /elsevier-jpcs-reviewer-recognition/)
+    await page.locator('#cv a[href="#professional-development"]').press("Enter")
+    await checkSection("professional-development")
     const development = page.locator('#cv section[aria-labelledby="professional-development"]')
     await development.getByRole("heading", { name: "Professional development" }).waitFor()
     assert.match(await development.innerText(), /AI-assisted learning/)
-    const learningRecord = development.getByRole("link", { name: "Learning record (PDF)" })
-    assert.equal(await learningRecord.getAttribute("href"), "/assets/certificates/cuda-scientific-gpu-learning-2026.pdf")
-    for (const link of [hero.locator("a[download]"), ...(await certificates.all()), learningRecord]) {
+    const cuda = development.getByRole("link", { name: "Learning record (PDF) for CUDA" })
+    const course = development.getByRole("article").filter({ hasText: "OCaml Programming: Beginner to Advanced" })
+    const ocaml = course.getByRole("link", { name: "Learning record (PDF) for OCaml" })
+    const ocamlPath = "/assets/certificates/ocaml-programming-learning-2026.pdf"
+    assert.equal(await cuda.getAttribute("href"), "/assets/certificates/cuda-scientific-gpu-learning-2026.pdf")
+    assert.equal(await ocaml.getAttribute("href"), ocamlPath)
+    assert.equal(await course.getByRole("heading").innerText(), "OCaml Programming: Beginner to Advanced")
+    assert.match(await course.innerText(), /Self-directed learning with ChatGPT · December 2026 · 180 lessons/)
+    for (const link of [cuda, ocaml]) {
+      await tab()
+      assert.ok(await focused(link))
+    }
+    for (const link of [hero.locator("a[download]"), ...(await certificates.all()), cuda, ocaml]) {
       const asset = await page.request.get(origin + await link.getAttribute("href"))
       assert.equal(asset.status(), 200)
       assert.match(asset.headers()["content-type"], /^application\/pdf\b/)
-      assert.equal((await asset.body()).subarray(0, 5).toString(), "%PDF-")
+      const body = await asset.body()
+      assert.equal(body.subarray(0, 5).toString(), "%PDF-")
+      if (link === ocaml) assert.deepEqual(body, await readFile(new URL("../public" + ocamlPath, import.meta.url)))
     }
 
     await hero.getByRole("link", { name: "Essays" }).press("Enter")
